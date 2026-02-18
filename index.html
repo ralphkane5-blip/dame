@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Miah Boutique – Luxe & Élégance</title>
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* Styles inchangés */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #faf9f7;
+      color: #1e1e1e;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 0;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #2a2a2a;
+      letter-spacing: 2px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .logo span {
+      color: #d4af37;
+      font-weight: 400;
+      font-size: 1.8rem;
+    }
+
+    .nav a {
+      text-decoration: none;
+      margin-left: 2.5rem;
+      color: #2a2a2a;
+      font-weight: 400;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      transition: color 0.3s;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 4px;
+    }
+    .nav a:hover {
+      color: #d4af37;
+      border-bottom-color: #d4af37;
+    }
+
+    .hero {
+      height: 90vh;
+      background: linear-gradient(135deg, rgba(0,0,0,0.2), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.25);
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      padding: 2rem;
+      animation: fadeSlideUp 1.4s ease-out;
+    }
+    .hero-content h2 {
+      font-size: 4.5rem;
+      font-weight: 500;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .hero-content p {
+      font-size: 1.3rem;
+      font-weight: 300;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: rgba(212, 175, 55, 0.3);
+      backdrop-filter: blur(4px);
+      display: inline-block;
+      padding: 0.5rem 2rem;
+      border-radius: 40px;
+    }
+
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.8rem;
+      margin: 3rem 0 2rem;
+      color: #1e1e1e;
+      position: relative;
+    }
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 2px;
+      background: #d4af37;
+      margin: 0.8rem auto 0;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.5rem;
+      margin: 3rem 0;
+    }
+    .card {
+      background: white;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.03);
+      transition: transform 0.4s, box-shadow 0.4s;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease, box-shadow 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+    .card.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .card:hover {
+      transform: scale(1.02) translateY(-8px);
+      box-shadow: 0 20px 35px rgba(212, 175, 55, 0.15);
+    }
+    .card-media {
+      height: 320px;
+      overflow: hidden;
+      background: #f0f0f0;
+      position: relative;
+    }
+    .card-media img, .card-media video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s;
+    }
+    .card:hover .card-media img,
+    .card:hover .card-media video {
+      transform: scale(1.05);
+    }
+    .video-icon {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(0,0,0,0.5);
+      color: white;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      pointer-events: none;
+    }
+    .card-content {
+      padding: 1.5rem 1.2rem 1.8rem;
+      background: #ffffff;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-content h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.3rem;
+      font-weight: 500;
+    }
+    .price {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #d4af37;
+      margin: 0.5rem 0 0.2rem;
+    }
+    .price span {
+      font-size: 1rem;
+      font-weight: 300;
+      color: #5e5e5e;
+      margin-left: 0.2rem;
+    }
+    .description {
+      color: #6f6f6f;
+      font-size: 0.9rem;
+      border-top: 1px solid #f0e8da;
+      padding-top: 0.8rem;
+      margin-top: 0.8rem;
+      margin-bottom: 1rem;
+    }
+    .btn-whatsapp {
+      background: #25D366;
+      color: white;
+      border: none;
+      padding: 0.8rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: auto;
+      text-decoration: none;
+    }
+    .btn-whatsapp i {
+      font-size: 1.2rem;
+    }
+    .btn-whatsapp:hover {
+      background: #128C7E;
+      transform: scale(1.02);
+    }
+
+    .contact-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      margin: 3rem 0 5rem;
+      background: #fefcf9;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+      padding: 3rem;
+    }
+    .contact-info, .contact-form {
+      flex: 1 1 300px;
+    }
+    .contact-info h3, .contact-form h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      color: #2a2a2a;
+    }
+    .info-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1.8rem;
+      font-size: 1.1rem;
+      gap: 1rem;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: opacity 0.6s, transform 0.6s;
+    }
+    .info-item.show {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .info-item i {
+      width: 40px;
+      height: 40px;
+      background: #d4af37;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 1.2rem;
+    }
+    .contact-form .form-group {
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s, transform 0.6s;
+    }
+    .contact-form .form-group.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    input, textarea {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      border: 1px solid #e2dcd2;
+      background: white;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem;
+      transition: border 0.3s, box-shadow 0.3s;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #d4af37;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+    }
+    .btn {
+      background: #d4af37;
+      color: #1e1e1e;
+      border: none;
+      padding: 1rem 2.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      border-radius: 2px;
+      text-transform: uppercase;
+    }
+    .btn:hover {
+      background: #b8962c;
+      transform: scale(1.02);
+    }
+
+    footer {
+      background: #1a1a1a;
+      color: #ccc;
+      padding: 2rem 0;
+      text-align: center;
+      font-size: 0.9rem;
+      border-top: 2px solid #d4af37;
+    }
+    .footer-links {
+      margin: 1rem 0;
+    }
+    .footer-links a {
+      color: #d4af37;
+      text-decoration: none;
+      margin: 0 1rem;
+      font-size: 0.9rem;
+      transition: opacity 0.3s;
+    }
+    .footer-links a:hover {
+      opacity: 0.8;
+    }
+
+    /* --- ADMIN (CACHÉ PAR DÉFAUT) --- */
+    .hidden {
+      display: none !important;
+    }
+
+    #admin-modal {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(5px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-card {
+      background: white;
+      padding: 2.5rem;
+      max-width: 400px;
+      width: 90%;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 25px 40px rgba(0,0,0,0.2);
+    }
+    .modal-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      color: #1e1e1e;
+    }
+    .modal-card input {
+      margin-bottom: 1.5rem;
+    }
+    .modal-card .btn {
+      width: 100%;
+    }
+
+    #admin-panel {
+      background: #fefefe;
+      border: 2px solid #d4af37;
+      border-radius: 16px;
+      max-width: 600px;
+      margin: 3rem auto;
+      padding: 2rem;
+      box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+    }
+    #admin-panel h3 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid #d4af37;
+      padding-bottom: 0.5rem;
+    }
+    .admin-form input, .admin-form textarea {
+      margin-bottom: 1.2rem;
+      background: #f9f9f9;
+    }
+    .admin-form input[type="file"] {
+      padding: 0.5rem;
+      background: white;
+      border: 1px dashed #d4af37;
+    }
+    .admin-close {
+      text-align: right;
+      margin-bottom: 1rem;
+    }
+    .admin-close button {
+      background: transparent;
+      border: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      color: #888;
+    }
+    .admin-close button:hover {
+      color: #d4af37;
+    }
+    .preview-container {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    .preview-container img, .preview-container video {
+      max-width: 100px;
+      max-height: 100px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .animate-on-scroll {
+      opacity: 0;
+      transition: opacity 0.8s, transform 0.8s;
+    }
+    .slide-right {
+      transform: translateX(-30px);
+    }
+    .slide-left {
+      transform: translateX(30px);
+    }
+    .slide-up {
+      transform: translateY(30px);
+    }
+    .show {
+      opacity: 1 !important;
+      transform: translate(0) !important;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="logo" id="adminTrigger">Miah<span>.</span></div>
+      <nav class="nav">
+        <a href="#accueil">Accueil</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="accueil" class="hero">
+      <div class="hero-content">
+        <h2>Miah Boutique</h2>
+        <p>L'exception sur mesure</p>
+      </div>
+    </section>
+
+    <section id="galerie" class="container">
+      <h2 class="section-title">Collection Privée</h2>
+      <div id="gallery-container" class="gallery-grid"></div>
+    </section>
+
+    <section id="contact" class="container">
+      <h2 class="section-title">Écrivez-nous</h2>
+      <div class="contact-container">
+        <div class="contact-info">
+          <h3>Prestige & disponibilité</h3>
+          <div class="info-item animate-on-scroll slide-right">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Abidjan, Cocody – Côte d'Ivoire</span>
+          </div>
+          <div class="info-item animate-on-scroll slide-right">
+            <i class="fas fa-phone-alt"></i>
+            <span>+225 07 07 07 07</span>
+          </div>
+          <div class="info-item animate-on-scroll slide-right">
+            <i class="fas fa-envelope"></i>
+            <span>contact@miahboutique.ci</span>
+          </div>
+          <div class="info-item animate-on-scroll slide-right">
+            <i class="fas fa-clock"></i>
+            <span>Lun-Sam 10h - 19h</span>
+          </div>
+        </div>
+        <div class="contact-form">
+          <h3>Demande sur mesure</h3>
+          <div class="form-group animate-on-scroll slide-up">
+            <input type="text" placeholder="Votre nom" id="name">
+          </div>
+          <div class="form-group animate-on-scroll slide-up">
+            <input type="email" placeholder="Email" id="email">
+          </div>
+          <div class="form-group animate-on-scroll slide-up">
+            <textarea rows="4" placeholder="Votre message" id="message"></textarea>
+          </div>
+          <div class="form-group animate-on-scroll slide-up">
+            <button class="btn" id="submitContact">Envoyer</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Miah Boutique – Luxe, tradition et modernité</p>
+    <div class="footer-links">
+      <a href="#">Instagram</a>
+      <a href="#">WhatsApp</a>
+      <a href="#" id="adminFooterLink">⚜️ Admin</a>
+    </div>
+  </footer>
+
+  <!-- MODAL DE CONNEXION ADMIN -->
+  <div id="admin-modal" class="hidden">
+    <div class="modal-card">
+      <h3>Accès réservé</h3>
+      <input type="password" id="admin-password" placeholder="Mot de passe" />
+      <button class="btn" id="loginAdmin">Valider</button>
+      <p style="margin-top:1rem; font-size:0.8rem;">(indice: admin123)</p>
+    </div>
+  </div>
+
+  <!-- PANEL ADMIN (AJOUTER PRODUIT) -->
+  <div id="admin-panel" class="container hidden">
+    <div class="admin-close">
+      <button id="closeAdmin"><i class="fas fa-times"></i> fermer</button>
+    </div>
+    <h3>➕ Ajouter une robe</h3>
+    <div class="admin-form">
+      <input type="text" id="dress-name" placeholder="Nom de la robe" />
+      <input type="number" id="dress-price" placeholder="Prix en FCFA" />
+      
+      <label style="display: block; text-align: left; margin-bottom: 0.2rem;">Image (obligatoire)</label>
+      <input type="file" id="dress-image-file" accept="image/*" />
+      <div class="preview-container" id="image-preview"></div>
+
+      <label style="display: block; text-align: left; margin-bottom: 0.2rem;">Vidéo (optionnelle)</label>
+      <input type="file" id="dress-video-file" accept="video/*" />
+      <div class="preview-container" id="video-preview"></div>
+
+      <textarea id="dress-desc" placeholder="Description courte"></textarea>
+      <button class="btn" id="addDressBtn">Ajouter à la galerie</button>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ---------- BASE DE DONNÉES ----------
+      // Structure: robes avec image et vidéo en Base64
+      const defaultDresses = [
+        { name: "Robe de Soirée Émeraude", price: 250000, image: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80", video: "", description: "Robe longue en soie avec broderies" },
+        { name: "Robe de Cocktail Dorée", price: 180000, image: "https://images.unsplash.com/photo-1583846783214-7229c91c2e5e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80", video: "", description: "Robe courte en satin doré" },
+        { name: "Robe de Bal Rouge", price: 320000, image: "https://images.unsplash.com/photo-1520975916090-3105956dac39?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80", video: "", description: "Robe de bal en taffetas rouge" },
+        { name: "Robe de Printemps", price: 150000, image: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80", video: "", description: "Robe fleurie pour le printemps" },
+        { name: "Ensemble Crème", price: 220000, image: "https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80", video: "", description: "Ensemble deux pièces en lin" },
+        { name: "Robe de Cérémonie", price: 295000, image: "https://images.unsplash.com/photo-1612336307429-8a898d10e223?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80", video: "", description: "Broderies faites main" }
+      ];
+
+      let dresses = [];
+      try {
+        const stored = localStorage.getItem('miahDresses');
+        if (stored) {
+          dresses = JSON.parse(stored);
+        } else {
+          dresses = [...defaultDresses];
+        }
+      } catch (e) {
+        dresses = [...defaultDresses];
+      }
+
+      const whatsappNumber = '22507070707'; 
+
+      const galleryContainer = document.getElementById('gallery-container');
+      const adminModal = document.getElementById('admin-modal');
+      const adminPanel = document.getElementById('admin-panel');
+      const adminTrigger = document.getElementById('adminTrigger');
+      const adminFooterLink = document.getElementById('adminFooterLink');
+      const loginBtn = document.getElementById('loginAdmin');
+      const closeAdminBtn = document.getElementById('closeAdmin');
+      const addDressBtn = document.getElementById('addDressBtn');
+
+      // Éléments pour les fichiers
+      const imageFileInput = document.getElementById('dress-image-file');
+      const videoFileInput = document.getElementById('dress-video-file');
+      const imagePreview = document.getElementById('image-preview');
+      const videoPreview = document.getElementById('video-preview');
+
+      let currentImageBase64 = '';
+      let currentVideoBase64 = '';
+
+      // Prévisualisation image
+      imageFileInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (!file) {
+          imagePreview.innerHTML = '';
+          currentImageBase64 = '';
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          imagePreview.innerHTML = `<img src="${event.target.result}" alt="Aperçu">`;
+          currentImageBase64 = event.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Prévisualisation vidéo
+      videoFileInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (!file) {
+          videoPreview.innerHTML = '';
+          currentVideoBase64 = '';
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          videoPreview.innerHTML = `<video controls width="100"><source src="${event.target.result}" type="${file.type}"></video>`;
+          currentVideoBase64 = event.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Fonction d'affichage de la galerie
+      function renderGallery() {
+        if (!galleryContainer) return;
+        galleryContainer.innerHTML = '';
+        dresses.forEach(dress => {
+          const card = document.createElement('div');
+          card.className = 'card animate-on-scroll slide-up';
+
+          const message = encodeURIComponent(`Bonjour, je suis intéressé(e) par la robe *${dress.name}* au prix de ${dress.price.toLocaleString('fr-FR')} FCFA. Pouvez-vous me donner plus d'informations ?`);
+          const whatsappLink = `https://wa.me/${whatsappNumber}?text=${message}`;
+
+          let mediaHtml = '';
+          if (dress.video && dress.video.trim() !== '') {
+            mediaHtml = `
+              <video autoplay muted loop playsinline class="card-video">
+                <source src="${dress.video}" type="video/mp4">
+                Votre navigateur ne supporte pas la vidéo.
+              </video>
+              <div class="video-icon"><i class="fas fa-video"></i></div>
+            `;
+          } else {
+            mediaHtml = `<img src="${dress.image}" alt="${dress.name}" loading="lazy">`;
+          }
+
+          card.innerHTML = `
+            <div class="card-media">
+              ${mediaHtml}
+            </div>
+            <div class="card-content">
+              <h3>${dress.name}</h3>
+              <div class="price">${dress.price.toLocaleString('fr-FR')} <span>FCFA</span></div>
+              <div class="description">${dress.description}</div>
+              <a href="${whatsappLink}" target="_blank" class="btn-whatsapp">
+                <i class="fab fa-whatsapp"></i> Commander
+              </a>
+            </div>
+          `;
+          galleryContainer.appendChild(card);
+        });
+        observeElements();
+      }
+
+      // Ajout d'un produit
+      function addNewDress(event) {
+        event.preventDefault();
+        const name = document.getElementById('dress-name').value.trim();
+        const price = parseFloat(document.getElementById('dress-price').value);
+        const desc = document.getElementById('dress-desc').value.trim();
+
+        if (!name || isNaN(price) || !currentImageBase64 || !desc) {
+          alert('Veuillez remplir tous les champs obligatoires (nom, prix, image, description).');
+          return;
+        }
+
+        const newDress = { 
+          name, 
+          price, 
+          image: currentImageBase64, 
+          video: currentVideoBase64 || '', 
+          description: desc 
+        };
+        dresses.push(newDress);
+        localStorage.setItem('miahDresses', JSON.stringify(dresses));
+        renderGallery();
+
+        // Reset formulaire
+        document.getElementById('dress-name').value = '';
+        document.getElementById('dress-price').value = '';
+        document.getElementById('dress-desc').value = '';
+        imageFileInput.value = '';
+        videoFileInput.value = '';
+        imagePreview.innerHTML = '';
+        videoPreview.innerHTML = '';
+        currentImageBase64 = '';
+        currentVideoBase64 = '';
+      }
+
+      // Observer pour les animations
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+          }
+        });
+      }, { threshold: 0.2, rootMargin: '0px 0px -50px 0px' });
+
+      function observeElements() {
+        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+      }
+
+      // OUVERTURE ADMIN : double-clic sur le logo
+      if (adminTrigger) {
+        adminTrigger.addEventListener('dblclick', (e) => {
+          e.preventDefault();
+          adminModal.classList.remove('hidden');
+        });
+      }
+
+      // OUVERTURE ADMIN : clic sur le lien du footer
+      if (adminFooterLink) {
+        adminFooterLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          adminModal.classList.remove('hidden');
+        });
+      }
+
+      // OUVERTURE ADMIN : raccourci clavier Ctrl+Alt+A
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.altKey && e.key === 'a') {
+          e.preventDefault();
+          adminModal.classList.remove('hidden');
+        }
+      });
+
+      // Fermer la modal en cliquant à l'extérieur
+      adminModal.addEventListener('click', (e) => {
+        if (e.target === adminModal) {
+          adminModal.classList.add('hidden');
+        }
+      });
+
+      loginBtn.addEventListener('click', () => {
+        const pwd = document.getElementById('admin-password').value;
+        if (pwd === 'admin123') {
+          adminModal.classList.add('hidden');
+          adminPanel.classList.remove('hidden');
+          document.getElementById('admin-password').value = '';
+        } else {
+          alert('Mot de passe incorrect');
+        }
+      });
+
+      closeAdminBtn.addEventListener('click', () => {
+        adminPanel.classList.add('hidden');
+      });
+
+      addDressBtn.addEventListener('click', addNewDress);
+
+      document.getElementById('submitContact').addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('Merci pour votre message. Nous vous répondrons dans les plus brefs délais.');
+      });
+
+      renderGallery();
+      observeElements();
+
+      window.addEventListener('load', () => {
+        observeElements();
+      });
+    })();
+  </script>
+</body>
+</html>
